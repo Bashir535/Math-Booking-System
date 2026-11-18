@@ -13,6 +13,11 @@ services:
       NOTIFICATION_API_KEY: ${NOTIFICATION_API_KEY:-local-development-key}
       NOTIFICATION_STUB_AVAILABLE: ${NOTIFICATION_STUB_AVAILABLE:-true}
       NOTIFICATION_STUB_DELAY_MS: ${NOTIFICATION_STUB_DELAY_MS:-0}
+      GEMINI_API_KEY: ${GEMINI_API_KEY:-}
+      AI_ENABLED: ${AI_ENABLED:-true}
+      GEMINI_MODEL: ${GEMINI_MODEL:-gemini-3.5-flash-lite}
+      GEMINI_REMINDER_MODEL: ${GEMINI_REMINDER_MODEL:-gemini-3.5-flash-lite}
+      AI_REMINDERS_ENABLED: ${AI_REMINDERS_ENABLED:-true}
     depends_on:
       postgres:
         condition: service_healthy

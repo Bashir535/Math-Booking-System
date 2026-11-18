@@ -1,6 +1,8 @@
 import React, { useEffect, useState } from "react";
 import { createRoot } from "react-dom/client";
 import "./style.css";
+import Assistant from "./Assistant.jsx";
+import Reminders from "./Reminders.jsx";
 
 let csrf = "";
 async function api(path, options = {}) {
@@ -185,6 +187,22 @@ function App() {
               {provider ? "Student appointments" : "My appointments"}
             </button>
           )}
+          {user && (
+            <button
+              className={view === "assistant" ? "active" : ""}
+              onClick={() => setView("assistant")}
+            >
+              Tutoring assistant
+            </button>
+          )}
+          {provider && (
+            <button
+              className={view === "reminders" ? "active" : ""}
+              onClick={() => setView("reminders")}
+            >
+              Reminders
+            </button>
+          )}
           {provider && (
             <button
               onClick={() => {
@@ -220,6 +238,14 @@ function App() {
             {error}
           </p>
         )}
+        {view === "assistant" && user && (
+          <Assistant
+            key={user.id}
+            api={api}
+            onChange={() => setRefresh((v) => v + 1)}
+          />
+        )}
+        {view === "reminders" && provider && <Reminders api={api} />}
         {view === "browse" && (
           <>
             <section className="hero">

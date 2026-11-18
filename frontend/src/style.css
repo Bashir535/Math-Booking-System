@@ -366,3 +366,166 @@ footer {
     gap: 20px;
   }
 }
+
+.assistantPage h1,
+.remindersPage h1 {
+  font-size: 45px;
+}
+.assistantLayout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 270px;
+  gap: 24px;
+  margin-top: 25px;
+  align-items: start;
+}
+.chatPanel,
+.assistantHelp,
+.reminderControls,
+.reminderCard {
+  background: white;
+  border: 1px solid #dce2d6;
+  border-radius: 12px;
+  padding: 24px;
+}
+.chatHistory {
+  max-height: 480px;
+  overflow-y: auto;
+  padding: 4px 4px 12px;
+  min-height: 240px;
+}
+.chatWelcome {
+  text-align: center;
+  padding: 35px 15px;
+}
+.chatWelcome p,
+.assistantHelp p,
+.reminderControls p {
+  line-height: 1.65;
+  font-size: 13px;
+}
+.chatMessage {
+  padding: 16px 18px;
+  border-radius: 10px;
+  margin: 12px 0;
+  max-width: 94%;
+  overflow-wrap: anywhere;
+}
+.chatMessage strong {
+  font-size: 11px;
+  letter-spacing: 0.4px;
+}
+.chatMessage p,
+.reminderCard p {
+  white-space: pre-wrap;
+  font-size: 14px;
+  line-height: 1.65;
+  margin: 9px 0 0;
+}
+.fromUser {
+  background: #e6eddb;
+  margin-left: auto;
+}
+.fromAssistant {
+  background: #f2f4ee;
+}
+.chatWorking {
+  font-size: 13px;
+  color: #657568;
+}
+.chatForm {
+  border-top: 1px solid #dce2d6;
+  padding-top: 20px;
+}
+.chatForm textarea {
+  display: block;
+  font: inherit;
+  width: 100%;
+  resize: vertical;
+  border: 1px solid #ced7c8;
+  border-radius: 7px;
+  padding: 12px;
+  margin-top: 8px;
+  color: inherit;
+}
+.chatActions {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  align-items: center;
+  flex-wrap: wrap;
+  margin-top: 12px;
+  font-size: 11px;
+}
+.chatConfirmation {
+  background: #f3f3dc;
+  border: 1px solid #d6d8a9;
+  padding: 20px;
+  border-radius: 8px;
+  margin: 10px 0 20px;
+}
+.chatConfirmation p {
+  line-height: 1.5;
+  font-size: 14px;
+}
+.chatConfirmation .muted {
+  font-size: 12px;
+}
+.assistantHelp button {
+  font-size: 12px;
+  line-height: 1.5;
+  display: block;
+  width: 100%;
+  text-align: left;
+  margin-top: 12px;
+}
+.policySources {
+  font-size: 12px;
+  margin-top: 14px;
+}
+.policySources summary {
+  cursor: pointer;
+}
+.policySources h4 {
+  margin-bottom: 5px;
+}
+.policySources p {
+  font-size: 12px;
+}
+.reminderControls {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 24px;
+  margin: 25px 0;
+}
+.reminderControls button {
+  flex-shrink: 0;
+}
+.reminderCard {
+  margin: 15px 0;
+}
+@media (max-width: 850px) {
+  .assistantLayout {
+    grid-template-columns: 1fr;
+  }
+  .assistantHelp {
+    order: -1;
+  }
+  .assistantHelp h3,
+  .assistantHelp p:not(.eyebrow) {
+    display: none;
+  }
+}
+@media (max-width: 550px) {
+  .assistantPage h1,
+  .remindersPage h1 {
+    font-size: 35px;
+  }
+  .chatPanel {
+    padding: 15px;
+  }
+  .reminderControls {
+    flex-direction: column;
+    align-items: start;
+  }
+}

@@ -91,3 +91,50 @@ CREATE TABLE IF NOT EXISTS notification_receipts (
     message VARCHAR(1000) NOT NULL,
     received_at TIMESTAMPTZ NOT NULL DEFAULT CURRENT_TIMESTAMP
 );
+
+CREATE TABLE IF NOT EXISTS ai_conversations (
+    id UUID PRIMARY KEY,
+    user_id BIGINT NOT NULL UNIQUE REFERENCES users(id),
+    busy_token UUID,
+    busy_until TIMESTAMPTZ,
+    created_at TIMESTAMPTZ NOT NULL DEFAULT CURRENT_TIMESTAMP
+);
+
+CREATE TABLE IF NOT EXISTS ai_messages (
+    id BIGINT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+    conversation_id UUID NOT NULL REFERENCES ai_conversations(id) ON DELETE CASCADE,
+    role VARCHAR(12) NOT NULL CHECK (role IN ('USER', 'ASSISTANT')),
+    content TEXT NOT NULL,
+    tool_context TEXT NOT NULL DEFAULT '',
+    sources JSONB NOT NULL DEFAULT '[]',
+    created_at TIMESTAMPTZ NOT NULL DEFAULT CURRENT_TIMESTAMP
+);
+CREATE INDEX IF NOT EXISTS ai_messages_by_conversation ON ai_messages(conversation_id,id);
+
+CREATE TABLE IF NOT EXISTS ai_pending_actions (
+    id UUID PRIMARY KEY,
+    conversation_id UUID NOT NULL REFERENCES ai_conversations(id) ON DELETE CASCADE,
+    user_id BIGINT NOT NULL REFERENCES users(id),
+    type VARCHAR(12) NOT NULL CHECK (type IN ('BOOK', 'CANCEL')),
+    target_id BIGINT NOT NULL,
+    service_id BIGINT NOT NULL,
+    summary TEXT NOT NULL,
+    expires_at TIMESTAMPTZ NOT NULL DEFAULT CURRENT_TIMESTAMP + INTERVAL '10 minutes',
+    consumed_at TIMESTAMPTZ
+);
+CREATE UNIQUE INDEX IF NOT EXISTS ai_one_pending_action ON ai_pending_actions(conversation_id)
+    WHERE consumed_at IS NULL;
+
+CREATE TABLE IF NOT EXISTS ai_request_usage (
+    bucket VARCHAR(40) PRIMARY KEY,
+    used INTEGER NOT NULL DEFAULT 0,
+    blocked_until TIMESTAMPTZ
+);
+
+CREATE TABLE IF NOT EXISTS ai_reminder_jobs (
+    appointment_id BIGINT PRIMARY KEY REFERENCES appointments(id) ON DELETE CASCADE,
+    claim_token UUID NOT NULL,
+    next_attempt_at TIMESTAMPTZ NOT NULL,
+    completed_at TIMESTAMPTZ,
+    attempts INTEGER NOT NULL DEFAULT 1
+);

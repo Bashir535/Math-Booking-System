@@ -31,6 +31,14 @@ public class NotificationRepository {
         );
     }
 
+    public int enqueueReminder(long appointment, String message) {
+        return jdbc.update("""
+            INSERT INTO notification_outbox(id,appointment_id,recipient,type,message)
+            SELECT ?,a.id,u.username,'REMINDER',? FROM appointments a JOIN users u ON u.id=a.customer_id
+            WHERE a.id=? AND a.status='BOOKED' ON CONFLICT(appointment_id,type) DO NOTHING
+            """,UUID.randomUUID(),message,appointment);
+    }
+
     @Transactional(propagation = Propagation.REQUIRES_NEW)
     public Optional<NotificationRequest> claim() {
         return jdbc

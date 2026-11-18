@@ -40,7 +40,7 @@ public class WebConfig implements WebMvcConfigurer {
                               ? "PROVIDER"
                               : null;
                         if (
-                            role != null && user == null
+                            (role != null || path.startsWith("/api/assistant/")) && user == null
                         ) throw new ResponseStatusException(
                             UNAUTHORIZED,
                             "Please sign in."

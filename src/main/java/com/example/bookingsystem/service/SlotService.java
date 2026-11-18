@@ -24,6 +24,19 @@ public class SlotService {
         return repository.findAvailable();
     }
 
+    public SlotDto available(long id) {
+        return repository.available(id).orElseThrow(() -> new ResponseStatusException(
+            org.springframework.http.HttpStatus.CONFLICT,"This session is no longer available. Please check other sessions."));
+    }
+
+    public List<SlotDto> range(Long provider, Long service, LocalDate from, LocalDate until) {
+        if (from == null || until == null || until.isBefore(from) || until.isAfter(from.plusDays(31))
+            || (provider != null && provider<=0) || (service != null && service<=0)) {
+            throw new ResponseStatusException(BAD_REQUEST,"Choose a date range of at most 31 days and valid tutor and subject IDs.");
+        }
+        return repository.range(provider,service,from,until);
+    }
+
     public List<SlotDto> search(
         Long provider,
         Long service,
