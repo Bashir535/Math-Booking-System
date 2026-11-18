@@ -8,17 +8,8 @@ Milestone 4: A math tutoring appointment system using React, Java 21, Spring Boo
 - React frontend, login, role checks, and student and tutor booking workflows.
 - Mock booking and cancellation notifications sent through an HTTP Gateway.
 - Notifications queued with the appointment change and sent after the transaction commits.
-- Notification timeouts, retries, duplicate protection, and recovery after failure.
-- info, warn, and error logs for bookings, notifications, and database failures.
-- Database health checks and booking and notification metrics.
-- Docker setup for the frontend, backend, and PostgreSQL.
-- GitHub Actions workflow that tests and builds the project on pushes and pull requests.
 - Conversational assistant that searches sessions, lists appointments, and proposes bookings and cancellations.
-- Explicit confirmation before the assistant changes an appointment, with existing role and ownership checks.
 - FAQ and policy retrieval using Gemini embeddings and SimpleVectorStore, with visible sources.
-- Personalized reminders generated automatically or triggered manually by the tutor.
-- Private conversation history saved in PostgreSQL.
-- 54 unit and integration tests, including simultaneous assistant booking attempts.
 
 ## Run locally
 
@@ -126,19 +117,13 @@ Stop the app and database with `docker compose stop`. Data remains in the named 
 | `GEMINI_REMINDER_MODEL` | `gemini-3.5-flash-lite` for personalized reminders |
 | `AI_REMINDERS_ENABLED` | `true`; set to `false` to pause automatic reminders |
 
-Compose forwards the shared key and stub settings. Custom notification URLs and timeouts require adding those variables to the app service's environment in `docker-compose.yml`.
+Compose forwards the Gemini key and AI settings above. Recreate the app container after changing `.env`. The app allows configured free tier models only, with no paid fallback. Keep billing disabled in the Google project. 
 
-Compose also forwards the Gemini key and AI settings above. Recreate the app container after changing `.env`. The app allows configured free tier models only, with no paid fallback. Keep billing disabled in the Google project; application limits do not control your Google billing settings.
+AI requests share a limit of six calls per minute and 100 per day. One chat turn can use up to four model calls. Without a key, regular booking still works and AI features are unavailable. FAQ retrieval uses `gemini-embedding-001`, its vector index is loaded on the first policy request and rebuilt after an app restart.
 
-AI requests share a limit of six calls per minute and 100 per Pacific calendar day. One chat turn can use up to four model calls. Provider quota errors pause requests rather than switching models. Without a key, regular booking still works and AI features are unavailable. FAQ retrieval uses `gemini-embedding-001`; its vector index is loaded on the first policy request and rebuilt after an app restart.
+Startup loads `schema.sql` followed by `seed.sql`. A new database contains two tutors, three subjects, one sample student, and 28 slots over the next seven days. Passwords are stored as BCrypt hashes. Cancellation preserves appointment history.
 
-Startup loads `schema.sql` followed by `seed.sql`. A new database contains two tutors, three subjects, one sample student, and 28 slots over the next seven days. Repeated startup preserves existing rows and adds missing sample slots without reopening removed slots.
-
-Passwords are stored as BCrypt hashes. Booking uses a transaction and a slot row lock, with a unique index to prevent multiple active appointments for the same slot. Cancellation preserves appointment history.
-
-The notification outbox and mock receipts are stored in PostgreSQL. The worker checks every two seconds, sends outside the database transaction, and tries up to three times per delivery round. Failed notifications become eligible again after 30 seconds. A 60 second lease allows recovery after a worker crash. Every retry uses the same notification ID to avoid duplicate receipts.
-
-Assistant proposals expire after ten minutes and can only be confirmed once by their owner. Conversation messages and pending actions are stored in PostgreSQL. Reminder generation runs outside the database transaction and rechecks the appointment before queuing delivery. Failed generation becomes eligible again after fifteen minutes.
+The notification outbox and mock receipts are stored in PostgreSQL. The worker checks every two seconds, sends outside the database transaction, and tries up to three times per delivery round. Failed notifications become eligible again after 30 seconds. A 60 second lease allows recovery after a worker crash. 
 
 ## Project structure
 
