@@ -1,15 +1,21 @@
 # Booking System
 
-Milestone 4: A math tutoring appointment system using React, Java 21, Spring Boot, PostgreSQL, SQL, and Spring AI, with a Gemini tutoring assistant, policy retrieval, and automatic appointment reminders.
+A math tutoring appointment system built for CMPE 172 final project using React, Java 21, Spring Boot, PostgreSQL, JDBC, and Spring AI.
 
-## Included in this milestone
+## Included in this project
 
 - Controller → Service → Repository layers and JSON DTOs.
-- React frontend, login, role checks, and student and tutor booking workflows.
-- Mock booking and cancellation notifications sent through an HTTP Gateway.
-- Notifications queued with the appointment change and sent after the transaction commits.
-- Conversational assistant that searches sessions, lists appointments, and proposes bookings and cancellations.
+- Student and tutor login with BCrypt passwords, server sessions, and role checks.
+- Session filtering, booking, cancellation, and appointment history.
+- Tutor availability management and appointment viewing.
+- Transactions, row locking, and database constraints to prevent double booking.
+- Mock booking and cancellation notifications with background delivery, retries, duplicate protection, and outage recovery.
+- Conversational booking assistant with confirmation before appointment changes.
 - FAQ and policy retrieval using Gemini embeddings and SimpleVectorStore, with visible sources.
+- Autonomous personalized reminders and persistent conversation history.
+- Application logging, database health checks, and booking and notification metrics.
+- Docker setup and GitHub Actions for testing and builds.
+- 54 unit and integration tests, including concurrency and notification recovery checks.
 
 ## Run locally
 
